@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
-import { useParams, useLocation, Link, useOutletContext } from "react-router-dom";
+import {
+  useParams,
+  useLocation,
+  Link,
+  useOutletContext,
+} from "react-router-dom";
 import { HiArrowLeft, HiCalendar } from "react-icons/hi";
 
 export default function LokasiDetailPage() {
@@ -9,23 +14,37 @@ export default function LokasiDetailPage() {
   const [loading, setLoading] = useState(true);
   const [bulanSaatIni, setBulanSaatIni] = useState(new Date().getMonth() + 1);
   const [tahunSaatIni, setTahunSaatIni] = useState(new Date().getFullYear());
-  
+
+
   // Ambil fungsi dari context
   const { ambilJadwalShalat } = useOutletContext();
-  
+
   // Dapatkan nama asli dari state atau dari params
-  const provinsiAsli = location.state?.provinsi || 
-    provinsi.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
-  const kabkotaAsli = location.state?.kabkota || 
-    kabkota.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+  const provinsiAsli =
+    location.state?.provinsi ||
+    provinsi
+      .split("-")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
+  const kabkotaAsli =
+    location.state?.kabkota ||
+    kabkota
+      .split("-")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
 
   // Ambil data jadwal
   useEffect(() => {
     const fetchJadwal = async () => {
       if (!ambilJadwalShalat) return;
-      
+
       setLoading(true);
-      const data = await ambilJadwalShalat(provinsiAsli, kabkotaAsli, bulanSaatIni, tahunSaatIni);
+      const data = await ambilJadwalShalat(
+        provinsiAsli,
+        kabkotaAsli,
+        bulanSaatIni,
+        tahunSaatIni,
+      );
       if (data) {
         setJadwal(data);
       }
@@ -33,7 +52,13 @@ export default function LokasiDetailPage() {
     };
 
     fetchJadwal();
-  }, [provinsiAsli, kabkotaAsli, bulanSaatIni, tahunSaatIni, ambilJadwalShalat]);
+  }, [
+    provinsiAsli,
+    kabkotaAsli,
+    bulanSaatIni,
+    tahunSaatIni,
+    ambilJadwalShalat,
+  ]);
 
   // Ganti bulan
   const handlePrevMonth = () => {
@@ -56,8 +81,18 @@ export default function LokasiDetailPage() {
 
   // Nama bulan dalam Bahasa Indonesia
   const namaBulan = [
-    "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-    "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    "Januari",
+    "Februari",
+    "Maret",
+    "April",
+    "Mei",
+    "Juni",
+    "Juli",
+    "Agustus",
+    "September",
+    "Oktober",
+    "November",
+    "Desember",
   ];
 
   if (loading) {
@@ -87,9 +122,7 @@ export default function LokasiDetailPage() {
           <h1 className="text-3xl font-bold text-gray-900 mb-2">
             Jadwal Sholat {kabkotaAsli}
           </h1>
-          <p className="text-gray-600">
-            Provinsi {provinsiAsli} - Indonesia
-          </p>
+          <p className="text-gray-600">Provinsi {provinsiAsli} - Indonesia</p>
         </div>
 
         {/* Navigasi Bulan */}
@@ -101,14 +134,14 @@ export default function LokasiDetailPage() {
             >
               ← Bulan Sebelumnya
             </button>
-            
+
             <div className="flex items-center space-x-2">
               <HiCalendar className="text-green-500" />
               <span className="text-xl font-semibold">
                 {namaBulan[bulanSaatIni - 1]} {tahunSaatIni}
               </span>
             </div>
-            
+
             <button
               onClick={handleNextMonth}
               className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
@@ -157,20 +190,21 @@ export default function LokasiDetailPage() {
                 {jadwal?.data?.jadwal?.map((item, index) => {
                   const tanggal = item.tanggal_lengkap;
                   if (!tanggal) return null;
-                  
-                  const parts = tanggal.split('-');
+
+                  const parts = tanggal.split("-");
                   const day = parseInt(parts[2]);
                   const month = parseInt(parts[1]);
                   const year = parseInt(parts[0]);
-                  
-                  const isToday = day === new Date().getDate() && 
-                                  month === new Date().getMonth() + 1 &&
-                                  year === new Date().getFullYear();
-                  
+
+                  const isToday =
+                    day === new Date().getDate() &&
+                    month === new Date().getMonth() + 1 &&
+                    year === new Date().getFullYear();
+
                   return (
-                    <tr 
-                      key={index} 
-                      className={`${isToday ? 'bg-green-50 font-semibold' : 'hover:bg-gray-50'} transition-colors`}
+                    <tr
+                      key={index}
+                      className={`${isToday ? "bg-green-50 font-semibold" : "hover:bg-gray-50"} transition-colors`}
                     >
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                         {tanggal}

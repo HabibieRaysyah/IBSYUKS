@@ -70,7 +70,7 @@ export default function LokasiIndonesiaComp({ semuaLokasi }) {
             Semua lokasi Waktu Sholat di Indonesia
           </h1>
           <p className="text-gray-600">
-            Klik lokasi untuk melihat jadwal sholat lengkap
+            Klik lokasi untuk melihat jadwal sholat lengkap hai hengkara laurenchia darmawan hahahh aduh et et to ha
           </p>
           <p className="text-sm text-green-600 mt-2">
             Total {lokasi.length} kabupaten/kota

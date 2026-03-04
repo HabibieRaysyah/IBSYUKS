@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useOutletContext } from "react-router-dom";
+import {  useOutletContext } from "react-router-dom";
 import HeroSectionComp from "./Component/HeroSectionComp.jsx";
 import ScheduleComp from "./Component/ScheduleComp.jsx";
 import LokasiIndonesiaComp from "./Component/LokasiIndonesiaComp.jsx";
@@ -11,8 +11,8 @@ function App() {
   const [provinsi, setProvinsi] = useState(null);
   const [semuaLokasi, setSemuaLokasi] = useState([]);
   const [loadingLokasi, setLoadingLokasi] = useState(true);
-  
   const { setAmbilJadwalShalat } = useOutletContext();
+
 
   async function ambilJadwalShalat(provinsiParam, kabkotaParam, bulanParam, tahunParam) {
     try {
